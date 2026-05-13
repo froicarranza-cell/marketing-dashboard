@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Intelligence · Droguería B2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080C14;--surf:#0E1420;--card:#131B2A;--cardhi:#192035;
+  --border:#1E2B3E;--text:#E2E8F4;--muted:#6B7A94;--dim:#3A4557;
+  --blue:#3B82F6;--bluel:#93C5FD;--teal:#2DD4BF;
+  --green:#34D399;--amber:#FBBF24;--red:#F87171;
+  --mc:#FFE01B;--ga:#E37400;--gal:#FCD34D;
+  --font:'Syne',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--surf)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex}
+
+/* ── CONNECT ── */
+#s-connect{align-items:center;justify-content:center}
+.box{width:480px;background:var(--surf);border:1px solid var(--border);border-radius:22px;padding:40px;box-shadow:0 24px 64px rgba(0,0,0,0.5)}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.logo-mc{width:44px;height:44px;background:var(--mc);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.logo-ga{width:44px;height:44px;background:rgba(227,116,0,.15);border:1px solid rgba(227,116,0,.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sep{width:1px;height:30px;background:var(--border)}
+.connect-title{font-size:22px;font-weight:800;text-align:center;letter-spacing:-.02em;margin-bottom:4px}
+.connect-sub{font-size:12px;color:var(--muted);text-align:center;margin-bottom:28px}
+.field{margin-bottom:16px}
+.field label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:12px;font-family:var(--mono);outline:none;transition:border .15s}
+.field input:focus{border-color:var(--mc)}
+.field .hint{font-size:10px;color:var(--dim);margin-top:5px}
+.btn-primary{width:100%;padding:13px;background:var(--mc);color:#111;font-size:14px;font-weight:700;border:none;border-radius:11px;cursor:pointer;font-family:var(--font);margin-bottom:10px;transition:opacity .15s}
+.btn-primary:hover{opacity:.9}
+.btn-primary:disabled{opacity:.4;cursor:default}
+.btn-secondary{width:100%;padding:12px;background:transparent;color:var(--muted);font-size:13px;border:1px solid var(--border);border-radius:11px;cursor:pointer;font-family:var(--font);transition:background .15s}
+.btn-secondary:hover{background:var(--card)}
+.err{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--red);margin-bottom:14px;display:none;line-height:1.5}
+.divider{height:1px;background:var(--border);margin:18px 0}
+.security-note{margin-top:18px;padding:12px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15);border-radius:10px;font-size:10px;color:var(--dim);text-align:center;line-height:1.6}
+
+/* ── LOADING ── */
+#s-loading{align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.spinner{width:38px;height:38px;border:3px solid var(--border);border-top:3px solid var(--mc);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-msg{font-size:13px;color:var(--muted)}
+.loading-steps{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.lstep{font-size:11px;color:var(--dim)}
+.lstep.done{color:var(--green)}
+.lstep.active{color:var(--mc)}
+
+/* ── DASHBOARD ── */
+#s-dash{flex-direction:column}
+#topbar{position:sticky;top:0;z-index:20;background:rgba(14,20,32,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.tb-title{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.tabs{display:flex;gap:2px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:3px}
+.tab{padding:6px 16px;font-size:12px;color:var(--muted);background:transparent;border:none;border-radius:8px;cursor:pointer;font-family:var(--font);transition:all .15s}
+.tab.on{color:var(--text);background:var(--cardhi);font-weight:700}
+.tb-right{display:flex;align-items:center;gap:14px}
+.dot-row{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%}
+.tb-date{font-size:11px;color:var(--dim);font-family:var(--mono)}
+.btn-sm{font-size:11px;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:7px;padding:5px 12px;cursor:pointer;font-family:var(--font)}
+#main{max-width:1140px;margin:0 auto;padding:26px 22px;width:100%}
+
+/* ── COMPONENTS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g32{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.gkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-bottom:16px}
+.gap{display:flex;flex-direction:column;gap:14px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px 18px}
+.kpi-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.kpi-val{font-size:24px;font-weight:700;line-height:1;margin-bottom:4px}
+.kpi-d{font-size:11px}
+.badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px}
+.bmc{background:rgba(255,224,27,.15);color:var(--mc)}
+.bga{background:rgba(227,116,0,.15);color:var(--ga)}
+.stitle{margin-bottom:14px;padding-bottom:11px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:8px}
+.sacc{width:3px;border-radius:2px;flex-shrink:0;margin-top:2px;height:16px}
+.stxt{font-size:13px;font-weight:700}
+.ssub{font-size:10px;color:var(--muted);margin-top:2px}
+.hb{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.hb-lbl{width:138px;font-size:11px;color:var(--muted);text-align:right;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-track{flex:1;height:7px;background:var(--border);border-radius:4px;overflow:hidden}
+.hb-fill{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.hb-val{width:72px;font-size:11px;color:var(--text);text-align:right;font-family:var(--mono);flex-shrink:0}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{padding:7px 8px;color:var(--muted);font-weight:500;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{padding:7px 8px;color:var(--text);border-bottom:1px solid rgba(30,43,62,.4);white-space:nowrap}
+.tbl tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.r{text-align:right!important}
+.pill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+.pg{background:rgba(52,211,153,.15);color:var(--green)}
+.pr{background:rgba(248,113,113,.15);color:var(--red)}
+.pa{background:rgba(251,191,36,.15);color:var(--amber)}
+.bchart{display:flex;align-items:flex-end;gap:3px;height:82px;margin-bottom:6px}
+.bcol{flex:1;border-radius:3px 3px 0 0;min-height:3px;transition:height .8s cubic-bezier(.4,0,.2,1)}
+.ib{padding:11px 13px;border-radius:10px;font-size:11px;color:var(--muted);line-height:1.65;margin-top:12px}
+.alert-box{padding:11px 14px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:14px}
+.empty{font-size:12px;color:var(--dim);padding:18px 0}
+</style>
+</head>
+<body>
+
+<!-- CONNECT -->
+<div id="s-connect" class="screen active">
+  <div class="box">
+    <div class="logo-row">
+      <div class="logo-mc">🐒</div>
+      <div class="sep"></div>
+      <div class="logo-ga">📊</div>
+    </div>
+    <div class="connect-title">Marketing Intelligence</div>
+    <div class="connect-sub">Mailchimp + GA4 · Droguería B2B</div>
+
+    <div class="field">
+      <label>URL del Proxy · Google Apps Script ★</label>
+      <input id="proxy-input" type="text" placeholder="https://script.google.com/macros/s/XXXXX/exec" autocomplete="off">
+      <div class="hint">La URL que copiaste al publicar la webapp · debe terminar en /exec</div>
+    </div>
+
+    <div class="err" id="err-box"></div>
+    <button class="btn-primary" id="btn-connect">Conectar con mis datos reales</button>
+    <div class="divider"></div>
+    <button class="btn-secondary" id="btn-demo">▶ Ver demo con datos simulados</button>
+    <div class="security-note">🔒 La URL no se almacena. Los datos viajan directamente desde Mailchimp via tu Apps Script.</div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="s-loading" class="screen">
+  <div class="spinner"></div>
+  <div class="loading-msg" id="loading-msg">Conectando…</div>
+  <div class="loading-steps" id="loading-steps"></div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="s-dash" class="screen">
+  <div id="topbar">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="tb-title">Marketing <span style="color:var(--mc)">Intelligence</span></div>
+      <div class="tabs">
+        <button class="tab on" data-p="exec">Vista ejecutiva</button>
+        <button class="tab" data-p="email">Canales &amp; Email</button>
+        <button class="tab" data-p="banners">Banners</button>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div class="dot-row"><div class="dot" style="background:var(--mc)"></div><span id="mc-label">Mailchimp</span></div>
+      <div class="dot-row"><div class="dot" style="background:var(--ga)"></div><span>GA4 (demo)</span></div>
+      <div class="tb-date">1 abr – 11 may 2026</div>
+      <button class="btn-sm" id="btn-disco">Desconectar</button>
+    </div>
+  </div>
+  <div id="main"></div>
+</div>
+
+<script>
+// ── DEMO DATA ────────────────────────────────────────────────
+var DEMO_MC = {
+  isDemo:true,
+  list:{name:"Base 2025",member_count:4820,unsubscribe_count:38,avg_open_rate:0.342,avg_click_rate:0.068},
+  campaigns:[
+    {title:"Newsletter Mayo · Sem 1",  send_time:"2026-05-06",emails_sent:4780,open_rate:0.318,click_rate:0.060,revenue:8120000},
+    {title:"Promo Laboratorio Bagó",   send_time:"2026-04-28",emails_sent:4750,open_rate:0.348,click_rate:0.076,revenue:5430000},
+    {title:"Newsletter Abr · Sem 3",   send_time:"2026-04-21",emails_sent:4710,open_rate:0.316,click_rate:0.054,revenue:3210000},
+    {title:"Lanzamiento Combo FCT",    send_time:"2026-04-14",emails_sent:4680,open_rate:0.381,click_rate:0.088,revenue:6780000},
+    {title:"Newsletter Abr · Sem 1",   send_time:"2026-04-07",emails_sent:4640,open_rate:0.310,click_rate:0.050,revenue:2890000},
+    {title:"Promo PAMI · Cobertura",   send_time:"2026-03-31",emails_sent:4600,open_rate:0.371,click_rate:0.084,revenue:4960000},
+  ],
+  automations:[
+    {title:"Carrito abandonado",status:"sending",sent:1240,open_rate:0.412,click_rate:0.095,revenue:4830000},
+    {title:"Welcome series",    status:"sending",sent:4820,open_rate:0.521,click_rate:0.142,revenue:1240000},
+    {title:"Reactivación 90d",  status:"sending",sent:620, open_rate:0.198,click_rate:0.032,revenue:380000},
+  ],
+  ecommerce:{total_revenue:27908144,orders:83,avg_order:336242,
+    products:[
+      {name:"Amoxicilina 500mg x21",  revenue:4280000,orders:312},
+      {name:"Combo FCT Crema Triple", revenue:3140000,orders:198},
+      {name:"Ibuprofeno 400mg x20",   revenue:2890000,orders:287},
+      {name:"FCT Suspensión Ped.",    revenue:2340000,orders:176},
+      {name:"Acción Savant 10mg x30", revenue:2120000,orders:154},
+    ]
+  },
+};
+var GA = {
+  kpis:{sessions:18420,users:5416,revenue:1880000000,transactions:810,avg_order:2320987},
+  channels:[
+    {name:"Organic Search",revenue:506000000,pct:0.269},
+    {name:"Display",       revenue:462000000,pct:0.246},
+    {name:"Direct",        revenue:103000000,pct:0.055},
+    {name:"Email",         revenue:27900000, pct:0.015,sessions:378},
+    {name:"Organic Social",revenue:5630000,  pct:0.003},
+    {name:"Unassigned",    revenue:612000000,pct:0.325},
+  ],
+  sources:[
+    {name:"google / organic",       revenue:465000000},
+    {name:"home / button",          revenue:458000000},
+    {name:"sumed_web / display",    revenue:328000000},
+    {name:"commmerce / banner",     revenue:133000000},
+    {name:"(direct) / (none)",      revenue:103000000},
+    {name:"Base 2025 / email",      revenue:27900000},
+    {name:"web_display / carrusel", revenue:21000000},
+  ],
+  emailDaily:[1200000,900000,2890000,1100000,6780000,800000,3210000,950000,5430000,700000,8120000,600000],
+  trend:[1420,1680,1590,1820,1750,1920,1880,2100,1950,2280,2180,1880],
+  banners:{
+    clicks:458,users:295,buyers:57,convRate:0.193,
+    byName:[
+      {name:"home doble der",        clicks:82,users:71},
+      {name:"home doble izq",        clicks:79,users:71},
+      {name:"home chico centro",     clicks:78,users:65},
+      {name:"busqueda-fijo-compran", clicks:60,users:51},
+      {name:"home chico izq",        clicks:54,users:48},
+      {name:"home chico der",        clicks:50,users:43},
+    ],
+    byCampaign:[
+      {name:"c8_otros_compran",    pct:0.393},
+      {name:"C8_FCT_crema_triple", pct:0.114},
+      {name:"C7_Lanzamiento_comb", pct:0.087},
+      {name:"C6_accion_savant",    pct:0.063},
+      {name:"C8_FCT_suspension",   pct:0.044},
+    ],
+  },
+};
+var MC = null;
+var PROXY_URL = "";
+
+// ── HELPERS ──────────────────────────────────────────────────
+function $(id){return document.getElementById(id);}
+function fmt(n){return n==null?"—":Number(n).toLocaleString("es-AR");}
+function fmtM(n){if(n==null)return"—";var v=Number(n);if(v>=1e9)return"$"+(v/1e9).toFixed(1)+"B";if(v>=1e6)return"$"+(v/1e6).toFixed(1)+"M";if(v>=1e3)return"$"+(v/1e3).toFixed(0)+"K";return"$"+v;}
+function fmtP(n){return n==null?"—":(Number(n)*100).toFixed(1)+"%";}
+function fmtD(v){return v?new Date(v).toLocaleDateString("es-AR",{day:"2-digit",month:"short"}):"—";}
+function el(tag,cls,html,style){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(style)Object.assign(e.style,style);return e;}
+function div(cls,html,style){return el("div",cls,html,style);}
+function stitle(txt,sub,color){var d=div("stitle");d.innerHTML='<div class="sacc" style="background:'+color+'"></div><div><div class="stxt">'+txt+'</div>'+(sub?'<div class="ssub">'+sub+'</div>':'')+'</div>';return d;}
+function kpiEl(label,value,delta,color,tag){var d=div("kpi");var b=tag?'<span class="badge b'+tag.toLowerCase()+'">'+tag+'</span>':"";var dd=delta!=null?'<div class="kpi-d" style="color:'+(delta>=0?"var(--green)":"var(--red)")+'">'+(delta>=0?"▲":"▼")+" "+Math.abs(delta).toFixed(1)+"% vs mes ant.</div>":'';d.innerHTML='<div class="kpi-lbl">'+label+b+'</div><div class="kpi-val" style="color:'+(color||"var(--text)")+'">'+value+'</div>'+dd;return d;}
+function hbar(data,lk,vk,color,ff){var max=Math.max.apply(null,data.map(function(d){return d[vk]||0}))||1;var w=div("");data.forEach(function(d){var pct=(d[vk]/max)*100;var r=div("hb");r.innerHTML='<div class="hb-lbl">'+d[lk]+'</div><div class="hb-track"><div class="hb-fill" style="width:'+pct+'%;background:'+color+'"></div></div><div class="hb-val">'+((ff||fmt)(d[vk]))+'</div>';w.appendChild(r);});return w;}
+function bchart(vals,colors,maxV){var max=maxV||Math.max.apply(null,vals)||1;var w=div("bchart");vals.forEach(function(v,i){var c=div("bcol");c.style.height=(v/max*100)+"%";c.style.background=Array.isArray(colors)?colors[i]:(colors||"var(--blue)");w.appendChild(c);});return w;}
+function tbl(cols,rows){var t=el("table","tbl");var th=el("thead");var hr=el("tr");cols.forEach(function(c){var h=el("th","",c.l);if(c.r)h.classList.add("r");hr.appendChild(h);});th.appendChild(hr);t.appendChild(th);var tb=el("tbody");rows.forEach(function(r){var tr=el("tr");cols.forEach(function(c){var td=el("td");if(c.r)td.classList.add("r");if(c.fn){var v=c.fn(r[c.k],r);if(typeof v==="string"||typeof v==="number")td.innerHTML=v;else if(v instanceof Node)td.appendChild(v);}else td.textContent=r[c.k]!=null?r[c.k]:"—";tr.appendChild(td);});tb.appendChild(tr);});t.appendChild(tb);var w=div("",null,{overflowX:"auto"});w.appendChild(t);return w;}
+function ib(html,color){var d=div("ib");d.style.background=(color||"#3B82F6")+"0A";d.style.border="1px solid "+(color||"#3B82F6")+"22";d.innerHTML=html;return d;}
+function pill(txt,cls){return'<span class="pill '+cls+'">'+txt+'</span>';}
+function mono(txt,color){return'<span style="font-family:var(--mono);font-size:11px;font-weight:600;color:'+(color||"var(--text)")+'">'+txt+'</span>';}
+
+// ── PROXY FETCH ──────────────────────────────────────────────
+async function pFetch(endpoint,params){
+  var url=PROXY_URL+"?endpoint="+encodeURIComponent(endpoint);
+  if(params)url+="&params="+encodeURIComponent(params);
+  var r=await fetch(url);
+  if(!r.ok)throw new Error("Proxy HTTP "+r.status);
+  var d=await r.json();
+  if(d.error)throw new Error(d.message||"Error en proxy");
+  return d;
+}
+
+// ── LOAD REAL DATA ───────────────────────────────────────────
+async function loadReal(){
+  var stepsData=[
+    {id:"ls1",txt:"Verificando conexión…"},
+    {id:"ls2",txt:"Cargando audiencias…"},
+    {id:"ls3",txt:"Cargando campañas…"},
+    {id:"ls4",txt:"Cargando automatizaciones…"},
+    {id:"ls5",txt:"Procesando…"},
+  ];
+  var stepsEl=$("loading-steps");
+  stepsEl.innerHTML="";
+  stepsData.forEach(function(s){var d=div("lstep","⏳ "+s.txt);d.id=s.id;stepsEl.appendChild(d);});
+  function step(id,done){var e=$(id);if(!e)return;e.className="lstep "+(done?"done":"active");e.innerHTML=(done?"✓ ":"→ ")+e.textContent.replace(/^[⏳✓→] /,"");}
+
+  step("ls1","active");
+  await pFetch("ping");
+  step("ls1",true);step("ls2","active");
+  var ld=await pFetch("lists","count=5&fields=lists.id,lists.name,lists.stats,lists.date_created");
+  var list=ld.lists&&ld.lists[0];
+  step("ls2",true);step("ls3","active");
+  var cd=await pFetch("campaigns","count=20&status=sent&sort_field=send_time&sort_dir=DESC&fields=campaigns.id,campaigns.settings.title,campaigns.send_time,campaigns.emails_sent,campaigns.report_summary");
+  step("ls3",true);step("ls4","active");
+  var ad=await pFetch("automations","count=20&fields=automations.id,automations.settings.title,automations.status,automations.stats");
+  step("ls4",true);step("ls5","active");
+
+  var campaigns=(cd.campaigns||[]).map(function(c){return{title:c.settings&&c.settings.title?c.settings.title:"Sin nombre",send_time:c.send_time,emails_sent:c.emails_sent||0,open_rate:c.report_summary?(c.report_summary.open_rate||0):0,click_rate:c.report_summary?(c.report_summary.click_rate||0):0,revenue:c.report_summary?(c.report_summary.revenue||0):0};});
+  var automations=(ad.automations||[]).map(function(a){return{title:a.settings&&a.settings.title?a.settings.title:"Sin nombre",status:a.status||"paused",sent:a.stats?(a.stats.emails_sent||0):0,open_rate:a.stats?(a.stats.open_rate||0):0,click_rate:a.stats?(a.stats.click_rate||0):0,revenue:a.stats?(a.stats.revenue||0):0};});
+
+  step("ls5",true);
+  MC={isDemo:false,list:{name:list?list.name:"Mi audiencia",member_count:list&&list.stats?list.stats.member_count:0,unsubscribe_count:list&&list.stats?list.stats.unsubscribe_count:0,avg_open_rate:list&&list.stats?list.stats.avg_open_rate:0,avg_click_rate:list&&list.stats?list.stats.avg_click_rate:0},campaigns:campaigns,automations:automations,ecommerce:DEMO_MC.ecommerce};
+}
+
+// ── PAGES ────────────────────────────────────────────────────
+function pageExec(){
+  var avgOR=MC.campaigns.length?MC.campaigns.reduce(function(s,c){return s+c.open_rate;},0)/MC.campaigns.length:MC.list.avg_open_rate;
+  var avgCTR=MC.campaigns.length?MC.campaigns.reduce(function(s,c){return s+c.click_rate;},0)/MC.campaigns.length:MC.list.avg_click_rate;
+  var emailPct=(MC.ecommerce.total_revenue/GA.kpis.revenue*100).toFixed(1);
+
+  var g=div("gkpi");
+  [["Ingresos totales",fmtM(GA.kpis.revenue),12.4,"var(--text)","GA4"],["Transacciones",fmt(GA.kpis.transactions),8.1,"var(--bluel)","GA4"],["Ticket promedio",fmtM(GA.kpis.avg_order),-3.2,"var(--muted)","GA4"],["Usuarios activos",fmt(GA.kpis.users),5.8,"var(--teal)","GA4"],["Revenue email",fmtM(MC.ecommerce.total_revenue),18.6,"var(--mc)","MC"],["Clientes email",fmt(MC.ecommerce.orders),-8.8,"var(--amber)","MC"]].forEach(function(k){g.appendChild(kpiEl(k[0],k[1],k[2],k[3],k[4]));});
+
+  var tc=div("card"); tc.appendChild(stitle("Evolución de ingresos","Últimos 12 meses · GA4","var(--ga)"));
+  tc.appendChild(bchart(GA.trend,GA.trend.map(function(_,i){return i===GA.trend.length-1?"var(--mc)":"rgba(59,130,246,.35)";})));
+  tc.appendChild(ib('<strong style="color:var(--gal)">GA4:</strong> Email representa <strong style="color:var(--mc)">'+emailPct+'%</strong> del revenue total. Orgánico y Display dominan el volumen; email tiene la mayor tasa de conversión por sesión.',"var(--ga)"));
+
+  var cc=div("card"); cc.appendChild(stitle("Top canales","Por ingresos · GA4","var(--ga)"));
+  GA.channels.forEach(function(c,i){var r=div("",null,{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"7px 0",borderBottom:"1px solid rgba(30,43,62,.4)"});r.innerHTML='<div style="font-size:12px;color:'+(i===3?"var(--mc)":"var(--muted)")+'">'+c.name+'</div><div style="display:flex;gap:8px"><span style="font-size:11px;color:var(--dim);font-family:var(--mono)">'+fmtP(c.pct)+'</span><span style="font-size:12px;font-weight:600;color:'+(i===3?"var(--mc)":"var(--text)")+';font-family:var(--mono)">'+fmtM(c.revenue)+'</span></div>';cc.appendChild(r);});
+
+  var mc=div("card",null,{background:"linear-gradient(135deg,var(--card) 60%,rgba(255,224,27,.03))"});
+  mc.appendChild(stitle("Resumen Mailchimp"+(MC.isDemo?" (demo)":" · "+MC.list.name),"Ecommerce + audiencia","var(--mc)"));
+  var mg=div("",null,{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"16px"});
+  [["Open rate avg",fmtP(avgOR),"var(--green)"],["CTR avg",fmtP(avgCTR),"var(--amber)"],["Suscriptores",fmt(MC.list.member_count),"var(--teal)"],["Automatizaciones",fmt(MC.automations.length),"var(--bluel)"]].forEach(function(k){var item=div("",null,{textAlign:"center"});item.innerHTML='<div style="font-size:21px;font-weight:700;color:'+k[2]+'">'+k[1]+'</div><div style="font-size:11px;color:var(--muted);margin-top:3px">'+k[0]+'</div>';mg.appendChild(item);});
+  mc.appendChild(mg);
+
+  var row=div("g2"); row.appendChild(tc); row.appendChild(cc);
+  var wrap=div("gap"); wrap.appendChild(g); wrap.appendChild(row); wrap.appendChild(mc);
+  return wrap;
+}
+
+function pageEmail(){
+  var avgOR=MC.campaigns.length?MC.campaigns.reduce(function(s,c){return s+c.open_rate;},0)/MC.campaigns.length:MC.list.avg_open_rate;
+  var avgCTR=MC.campaigns.length?MC.campaigns.reduce(function(s,c){return s+c.click_rate;},0)/MC.campaigns.length:MC.list.avg_click_rate;
+
+  var g=div("gkpi");
+  [["Revenue email",fmtM(MC.ecommerce.total_revenue),18.6,"var(--mc)","MC"],["Clientes email",fmt(MC.ecommerce.orders),-8.8,"var(--amber)","MC"],["Open rate avg",fmtP(avgOR),4.2,"var(--green)","MC"],["CTR avg",fmtP(avgCTR),-1.1,"var(--teal)","MC"],["Sesiones email",fmt(GA.channels[3]&&GA.channels[3].sessions),6.3,"var(--bluel)","GA4"],["Conv. email","19.3%",2.4,"var(--gal)","GA4"]].forEach(function(k){g.appendChild(kpiEl(k[0],k[1],k[2],k[3],k[4]));});
+
+  var rc=div("card"); rc.appendChild(stitle("Revenue email · día a día","Canal email · GA4","var(--mc)"));
+  var maxD=Math.max.apply(null,GA.emailDaily);
+  rc.appendChild(bchart(GA.emailDaily,GA.emailDaily.map(function(v){return v>3000000?"var(--mc)":"rgba(255,224,27,.3)";}),maxD));
+  rc.appendChild(ib('<strong style="color:var(--mc)">Barras amarillas intensas</strong> = días de envío de campaña. Correlación directa envío → pico de ingreso en 24–48hs.',"var(--mc)"));
+
+  var oc=div("card"); oc.appendChild(stitle("Open rate por campaña",(MC.isDemo?"Demo · ":"Datos reales · ")+MC.list.name,"var(--mc)"));
+  if(MC.campaigns.length){oc.appendChild(hbar(MC.campaigns.map(function(c){return{name:c.title.slice(0,22),val:c.open_rate};}), "name","val","var(--green)",fmtP));var b=div("",null,{marginTop:"10px",padding:"8px 10px",background:"rgba(52,211,153,.08)",borderRadius:"8px",fontSize:"11px",color:"var(--muted)"});b.innerHTML='Promedio: <strong style="color:var(--green)">'+fmtP(avgOR)+'</strong> · Benchmark B2B: 21–28%';oc.appendChild(b);}
+  else oc.appendChild(div("empty","Sin campañas en el período"));
+
+  var campC=div("card"); campC.appendChild(stitle("Performance por campaña",(MC.isDemo?"Demo · ":"")+"últimas "+MC.campaigns.length+" campañas","var(--mc)"));
+  if(MC.campaigns.length){
+    campC.appendChild(tbl([{k:"title",l:"Campaña",fn:function(_,r){return'<span style="font-size:11px">'+r.title+'</span>';}},{k:"send_time",l:"Fecha",fn:fmtD},{k:"emails_sent",l:"Env.",r:true,fn:fmt},{k:"open_rate",l:"OR",r:true,fn:function(v){return pill(fmtP(v),v>avgOR?"pg":"pr");}},{k:"click_rate",l:"CTR",r:true,fn:function(v){return pill(fmtP(v),v>avgCTR?"pg":"pr");}},{k:"revenue",l:"Revenue",r:true,fn:function(v){return mono(fmtM(v),"var(--mc)");}}],MC.campaigns));
+    campC.appendChild(ib('<strong style="color:var(--amber)">Verde</strong> = sobre el promedio de tus campañas. Las promociones de producto específico superan al newsletter genérico.',"var(--amber)"));
+  }
+
+  var srcC=div("card"); srcC.appendChild(stitle("Fuentes de tráfico","GA4 · fuente/medio","var(--ga)"));
+  srcC.appendChild(hbar(GA.sources,"name","revenue","var(--ga)",fmtM));
+  srcC.appendChild(ib('<strong style="color:var(--gal)">'+MC.list.name+' / email</strong> en posición 6 por volumen. Prioridad: resolver el <strong style="color:var(--text)">(not set) 35%</strong>.',"var(--ga)"));
+
+  var autoC=div("card"); autoC.appendChild(stitle("Automatizaciones",(MC.isDemo?"Demo":"Datos reales")+" · revenue acumulado","var(--teal)"));
+  if(MC.automations.length){
+    autoC.appendChild(tbl([{k:"title",l:"Automatización"},{k:"status",l:"Estado",fn:function(v){return pill(v==="sending"?"Activa":v,v==="sending"?"pg":"pa");}},{k:"sent",l:"Enviados",r:true,fn:fmt},{k:"open_rate",l:"OR",r:true,fn:function(v){return pill(fmtP(v),v>0.3?"pg":"pr");}},{k:"click_rate",l:"CTR",r:true,fn:function(v){return pill(fmtP(v),v>0.06?"pg":"pr");}},{k:"revenue",l:"Revenue",r:true,fn:function(v){return'<strong style="color:var(--mc);font-family:var(--mono)">'+fmtM(v)+'</strong>';}}],MC.automations));
+  } else {
+    autoC.appendChild(div("empty","No se encontraron automatizaciones activas"));
+  }
+
+  var r1=div("g32"); r1.appendChild(rc); r1.appendChild(oc);
+  var r2=div("g2"); r2.appendChild(campC); r2.appendChild(srcC);
+  var wrap=div("gap"); wrap.appendChild(g); wrap.appendChild(r1); wrap.appendChild(r2); wrap.appendChild(autoC);
+  return wrap;
+}
+
+function pageBanners(){
+  var bn=GA.banners;
+  var g=div("gkpi");
+  [["Clics totales",fmt(bn.clicks),-64.4,"var(--red)","GA4"],["Usuarios con clic",fmt(bn.users),-49.7,"var(--amber)","GA4"],["Compradores post-clic",fmt(bn.buyers),-55.5,"var(--muted)","GA4"],["Tasa clic → compra",fmtP(bn.convRate),null,"var(--teal)","GA4"]].forEach(function(k){g.appendChild(kpiEl(k[0],k[1],k[2],k[3],k[4]));});
+
+  var al=div("alert-box",null,{background:"rgba(248,113,113,.06)",border:"1px solid rgba(248,113,113,.2)"});
+  al.innerHTML='<strong>⚠ Las 3 métricas caen en el mismo período.</strong> La tasa clic→compra se mantiene en '+fmtP(bn.convRate)+' — el problema es volumen de exposición, no calidad del contenido.';
+
+  var bc=div("card"); bc.appendChild(stitle("Banners · performance","Clics, usuarios y U/C ratio · GA4","var(--teal)"));
+  bc.appendChild(tbl([{k:"name",l:"Banner"},{k:"clicks",l:"Clics",r:true,fn:fmt},{k:"users",l:"Usuarios",r:true,fn:fmt},{k:"_",l:"U/C ratio",r:true,fn:function(_,r){return pill(fmtP(r.users/r.clicks),r.users/r.clicks>0.8?"pg":"pr");}}],bn.byName));
+  bc.appendChild(ib('<strong style="color:var(--teal)">U/C ratio alto (→1)</strong> = usuarios únicos sin clics repetidos. "Home doble" lidera en ambas métricas.',"var(--teal)"));
+
+  var cc=div("card"); cc.appendChild(stitle("Campañas · share de clics","Distribución · GA4","var(--blue)"));
+  cc.appendChild(hbar(bn.byCampaign,"name","pct","var(--blue)",fmtP));
+  cc.appendChild(ib('<strong style="color:var(--bluel)">c8_otros_compran</strong> concentra el 39.3% de los clics. Si pausa o reduce presupuesto, el total cae de inmediato.',"var(--blue)"));
+
+  var r1=div("g2"); r1.appendChild(bc); r1.appendChild(cc);
+  var wrap=div("gap"); wrap.appendChild(g); wrap.appendChild(al); wrap.appendChild(r1);
+  return wrap;
+}
+
+// ── ROUTING ──────────────────────────────────────────────────
+var currentPage="exec";
+function renderPage(){var m=$("main");m.innerHTML="";m.appendChild(currentPage==="exec"?pageExec():currentPage==="email"?pageEmail():pageBanners());}
+function showScreen(id){["s-connect","s-loading","s-dash"].forEach(function(s){$(s).classList.remove("active");});$(id).classList.add("active");}
+function showDash(){$("mc-label").textContent=MC.isDemo?"Mailchimp (demo)":"Mailchimp · "+MC.list.name;showScreen("s-dash");renderPage();}
+
+// ── EVENTS ───────────────────────────────────────────────────
+document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("on");});b.classList.add("on");currentPage=b.dataset.p;renderPage();});});
+$("btn-disco").addEventListener("click",function(){MC=null;PROXY_URL="";showScreen("s-connect");});
+$("btn-demo").addEventListener("click",function(){MC=DEMO_MC;showDash();});
+
+$("btn-connect").addEventListener("click",async function(){
+  var url=$("proxy-input").value.trim();
+  if(!url){$("err-box").textContent="Pegá la URL del proxy";$("err-box").style.display="block";return;}
+  if(!url.includes("script.google.com")){$("err-box").textContent="La URL debe ser de Google Apps Script";$("err-box").style.display="block";return;}
+  PROXY_URL=url;
+  $("err-box").style.display="none";
+  $("btn-connect").disabled=true;
+  $("btn-connect").textContent="Conectando…";
+  showScreen("s-loading");
+  $("loading-msg").textContent="Conectando con Mailchimp via proxy…";
+  try{
+    await loadReal();
+    showDash();
+  }catch(e){
+    showScreen("s-connect");
+    $("err-box").innerHTML="<strong>Error:</strong> "+e.message+"<br><span style='font-size:10px;color:var(--dim);margin-top:4px;display:block'>Verificá que el proxy esté publicado como \"Cualquier usuario\" y que la URL termine en /exec</span>";
+    $("err-box").style.display="block";
+    $("btn-connect").disabled=false;
+    $("btn-connect").textContent="Conectar con mis datos reales";
+  }
+});
+</script>
+</body>
+</html>
